@@ -1,0 +1,348 @@
+<div id="excel-menu-glossary" lang="zh-CN">
+  <div class="viz-row" id="eg-languages" role="group" aria-label="显示语言">
+    <span>显示语言</span>
+    <label class="form-check">
+      <input class="form-check-input" type="checkbox" value="0" checked>
+      <span class="form-check-label" lang="zh-CN">简体中文</span>
+    </label>
+    <label class="form-check">
+      <input class="form-check-input" type="checkbox" value="1" checked>
+      <span class="form-check-label" lang="ja">日本語</span>
+    </label>
+    <label class="form-check">
+      <input class="form-check-input" type="checkbox" value="2" checked>
+      <span class="form-check-label" lang="en">English</span>
+    </label>
+  </div>
+  <div class="viz-controls">
+    <label class="form-label">
+      <span>搜索术语</span>
+      <input class="form-control" id="eg-search" type="search" placeholder="例如 目盛線、规则、Gridlines" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="form-label">
+      <span>菜单分类</span>
+      <select class="form-select" id="eg-category">
+        <option value="">全部分类</option>
+      </select>
+    </label>
+  </div>
+  <div class="viz-row" id="eg-summary">
+    <p id="eg-count" class="text-small text-muted tabular-nums" role="status"></p>
+    <button type="button" class="btn" id="eg-edit" aria-expanded="false" aria-controls="eg-editor">自定义术语</button>
+  </div>
+  <section id="eg-editor" aria-label="自定义术语编辑器" hidden>
+    <div class="viz-controls">
+      <label class="form-label" id="eg-record-field" hidden>
+        <span>自定义记录</span>
+        <select class="form-select" id="eg-record"></select>
+      </label>
+      <label class="form-label">
+        <span>所属菜单</span>
+        <select class="form-select" id="eg-menu" required></select>
+      </label>
+      <label class="form-label">
+        <span>简体中文</span>
+        <input class="form-control" id="eg-zh" type="text" lang="zh-CN" autocomplete="off">
+      </label>
+      <label class="form-label">
+        <span>日本語</span>
+        <input class="form-control" id="eg-ja" type="text" lang="ja" autocomplete="off">
+      </label>
+      <label class="form-label">
+        <span>English</span>
+        <input class="form-control" id="eg-en" type="text" lang="en" autocomplete="off">
+      </label>
+    </div>
+    <div class="viz-row">
+      <button type="button" class="btn btn-primary" id="eg-save">保存术语</button>
+      <button type="button" class="btn btn-ghost" id="eg-cancel">关闭</button>
+      <button type="button" class="btn btn-ghost" id="eg-delete" hidden>删除这条术语</button>
+      <div class="viz-row" id="eg-delete-confirm" hidden>
+        <button type="button" class="btn" id="eg-delete-yes">确认删除</button>
+        <button type="button" class="btn btn-ghost" id="eg-delete-no">取消删除</button>
+      </div>
+    </div>
+    <p id="eg-editor-status" class="text-small" role="status"></p>
+  </section>
+  <table class="table table-sm" id="eg-table" aria-label="Excel 菜单术语">
+    <thead><tr id="eg-headings"></tr></thead>
+    <tbody id="eg-rows"></tbody>
+  </table>
+</div>
+<style>
+  #excel-menu-glossary { display: grid; gap: calc(var(--font-size-base, 14px) * .8); min-width: 0; }
+  #excel-menu-glossary #eg-languages { padding-inline-end: 90px; min-height: 50px; }
+  #excel-menu-glossary #eg-languages .form-check { margin: 0; }
+  #excel-menu-glossary #eg-summary { justify-content: space-between; }
+  #excel-menu-glossary #eg-editor {
+    display: grid;
+    gap: calc(var(--font-size-base, 14px) * .6);
+    padding-block: calc(var(--font-size-base, 14px) * .6);
+    border-block: 1px solid var(--border, color-mix(in srgb, currentColor 22%, transparent));
+  }
+  #excel-menu-glossary [hidden] { display: none; }
+  #excel-menu-glossary #eg-table {
+    --grid-line: color-mix(in srgb, var(--foreground, currentColor) 24%, var(--background, transparent));
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+  #excel-menu-glossary #eg-table th, #excel-menu-glossary #eg-table td {
+    border: 1px solid var(--grid-line);
+    padding: .45em .65em;
+    overflow-wrap: anywhere;
+    text-align: start;
+    vertical-align: middle;
+  }
+  #excel-menu-glossary #eg-table thead th {
+    background: var(--muted, color-mix(in srgb, currentColor 8%, transparent));
+    color: var(--foreground, currentColor);
+    font-weight: 500;
+  }
+  #excel-menu-glossary .eg-term { font-weight: 500; }
+  @media (max-width: 390px) {
+    #excel-menu-glossary #eg-languages { padding-inline-end: 0; padding-block-start: 42px; }
+  }
+</style>
+<script type="application/json" id="eg-data">{"rows":[["功能区选项卡","文件","ファイル","File"],["功能区选项卡","开始","ホーム","Home"],["功能区选项卡","插入","挿入","Insert"],["功能区选项卡","页面布局","ページ レイアウト","Page Layout"],["功能区选项卡","公式","数式","Formulas"],["功能区选项卡","数据","データ","Data"],["功能区选项卡","审阅","校閲","Review"],["功能区选项卡","视图","表示","View"],["功能区选项卡","帮助","ヘルプ","Help"],["功能区选项卡","开发工具","開発","Developer"],["功能区选项卡","自动化","自動化","Automate"],["文件","信息","情報","Info"],["文件","新建","新規","New"],["文件","打开","開く","Open"],["文件","保存","保存","Save"],["文件","另存为","名前を付けて保存","Save As"],["文件","保存副本","コピーの保存","Save a Copy"],["文件","打印","印刷","Print"],["文件","共享","共有","Share"],["文件","导出","エクスポート","Export"],["文件","关闭","閉じる","Close"],["文件","帐户","アカウント","Account"],["文件","选项","オプション","Options"],["开始","剪切","切り取り","Cut"],["开始","复制","コピー","Copy"],["开始","粘贴","貼り付け","Paste"],["开始","选择性粘贴","形式を選択して貼り付け","Paste Special"],["开始","值","値","Values"],["开始","格式刷","書式のコピー/貼り付け","Format Painter"],["开始","字体","フォント","Font"],["开始","字号","フォント サイズ","Font Size"],["开始","加粗","太字","Bold"],["开始","倾斜","斜体","Italic"],["开始","下划线","下線","Underline"],["开始","边框","罫線","Borders"],["开始","填充颜色","塗りつぶしの色","Fill Color"],["开始","字体颜色","フォントの色","Font Color"],["开始","顶端对齐","上揃え","Top Align"],["开始","左对齐","左揃え","Align Left"],["开始","居中","中央揃え","Center"],["开始","右对齐","右揃え","Align Right"],["开始","自动换行","折り返して全体を表示する","Wrap Text"],["开始","合并后居中","セルを結合して中央揃え","Merge & Center"],["开始","取消单元格合并","セルの結合解除","Unmerge Cells"],["开始","数字格式","表示形式","Number Format"],["开始","常规","標準","General"],["开始","会计数字格式","会計表示形式","Accounting Number Format"],["开始","百分比样式","パーセント スタイル","Percent Style"],["开始","增加小数位数","小数点以下の表示桁数を増やす","Increase Decimal"],["开始","减少小数位数","小数点以下の表示桁数を減らす","Decrease Decimal"],["开始","条件格式","条件付き書式","Conditional Formatting"],["条件格式","突出显示单元格规则","セルの強調表示ルール","Highlight Cells Rules"],["条件格式","项目选取规则","上位/下位ルール","Top/Bottom Rules"],["条件格式","数据条","データ バー","Data Bars"],["条件格式","色阶","カラー スケール","Color Scales"],["条件格式","图标集","アイコン セット","Icon Sets"],["条件格式","新建规则","新しいルール","New Rule"],["条件格式","清除规则","ルールのクリア","Clear Rules"],["条件格式","管理规则","ルールの管理","Manage Rules"],["突出显示单元格规则","大于","指定の値より大きい","Greater Than"],["突出显示单元格规则","小于","指定の値より小さい","Less Than"],["突出显示单元格规则","介于","指定の範囲内","Between"],["突出显示单元格规则","等于","指定の値に等しい","Equal To"],["突出显示单元格规则","文本包含","文字列","Text that Contains"],["突出显示单元格规则","发生日期","日付","A Date Occurring"],["突出显示单元格规则","重复值","重複する値","Duplicate Values"],["突出显示单元格规则","其他规则","その他のルール","More Rules"],["项目选取规则","前 10 项","上位 10 項目","Top 10 Items"],["项目选取规则","前 10%","上位 10%","Top 10%"],["项目选取规则","最后 10 项","下位 10 項目","Bottom 10 Items"],["项目选取规则","最后 10%","下位 10%","Bottom 10%"],["项目选取规则","高于平均值","平均より上","Above Average"],["项目选取规则","低于平均值","平均より下","Below Average"],["清除规则","清除所选单元格的规则","選択したセルからルールをクリア","Clear Rules from Selected Cells"],["清除规则","清除整个工作表的规则","シート全体からルールをクリア","Clear Rules from Entire Sheet"],["规则管理器","条件格式规则管理器","条件付き書式ルールの管理","Conditional Formatting Rules Manager"],["规则管理器","编辑规则","ルールの編集","Edit Rule"],["规则管理器","删除规则","ルールの削除","Delete Rule"],["规则管理器","重复规则","ルールの複製","Duplicate Rule"],["规则管理器","显示其格式规则","書式ルールの表示","Show formatting rules for"],["规则管理器","应用于","適用先","Applies to"],["规则管理器","如果为真则停止","条件を満たす場合は停止","Stop If True"],["规则管理器","上移","上へ移動","Move Up"],["规则管理器","下移","下へ移動","Move Down"],["新建格式规则","选择规则类型","ルールの種類を選んでください","Select a Rule Type"],["新建格式规则","编辑规则说明","ルールの内容を編集してください","Edit the Rule Description"],["新建格式规则","基于各自值设置所有单元格的格式","セルの値に基づいてすべてのセルを書式設定","Format all cells based on their values"],["新建格式规则","只为包含以下内容的单元格设置格式","指定の値を含むセルだけを書式設定","Format only cells that contain"],["新建格式规则","仅对排名靠前或靠后的值设置格式","上位または下位に入る値だけを書式設定","Format only top or bottom ranked values"],["新建格式规则","仅对高于或低于平均值的值设置格式","平均より上または下の値だけを書式設定","Format only values that are above or below average"],["新建格式规则","仅对唯一值或重复值设置格式","一意の値または重複する値だけを書式設定","Format only unique or duplicate values"],["新建格式规则","使用公式确定要设置格式的单元格","数式を使用して、書式設定するセルを決定","Use a formula to determine which cells to format"],["开始","套用表格格式","テーブルとして書式設定","Format as Table"],["开始","单元格样式","セルのスタイル","Cell Styles"],["开始","插入","挿入","Insert"],["开始","删除","削除","Delete"],["开始","格式","書式","Format"],["开始","行高","行の高さ","Row Height"],["开始","列宽","列の幅","Column Width"],["开始","自动调整列宽","列の幅の自動調整","AutoFit Column Width"],["开始","设置单元格格式","セルの書式設定","Format Cells"],["开始","自动求和","オートSUM","AutoSum"],["开始","填充","フィル","Fill"],["开始","清除","クリア","Clear"],["开始","排序和筛选","並べ替えとフィルター","Sort & Filter"],["开始","查找和选择","検索と選択","Find & Select"],["开始","查找","検索","Find"],["开始","替换","置換","Replace"],["开始","定位","ジャンプ","Go To"],["开始","定位条件","セル選択","Go To Special"],["插入","数据透视表","ピボットテーブル","PivotTable"],["插入","推荐的数据透视表","おすすめピボットテーブル","Recommended PivotTables"],["插入","表格","テーブル","Table"],["插入","图片","画像","Pictures"],["插入","形状","図形","Shapes"],["插入","图标","アイコン","Icons"],["插入","推荐的图表","おすすめグラフ","Recommended Charts"],["插入","数据透视图","ピボットグラフ","PivotChart"],["插入","迷你图","スパークライン","Sparklines"],["插入","切片器","スライサー","Slicer"],["插入","时间线","タイムライン","Timeline"],["插入","链接","リンク","Link"],["插入","文本框","テキスト ボックス","Text Box"],["插入","页眉和页脚","ヘッダーとフッター","Header & Footer"],["插入","符号","記号と特殊文字","Symbol"],["页面布局","主题","テーマ","Themes"],["页面布局","页边距","余白","Margins"],["页面布局","纸张方向","印刷の向き","Orientation"],["页面布局","纸张大小","サイズ","Size"],["页面布局","打印区域","印刷範囲","Print Area"],["页面布局","分隔符","改ページ","Breaks"],["页面布局","背景","背景","Background"],["页面布局","打印标题","印刷タイトル","Print Titles"],["页面布局","缩放比例","拡大/縮小","Scale"],["页面布局","网格线","枠線","Gridlines"],["页面布局","标题","見出し","Headings"],["公式","插入函数","関数の挿入","Insert Function"],["公式","最近使用的函数","最近使用した関数","Recently Used"],["公式","财务","財務","Financial"],["公式","逻辑","論理","Logical"],["公式","文本","文字列操作","Text"],["公式","日期和时间","日付/時刻","Date & Time"],["公式","查找与引用","検索/行列","Lookup & Reference"],["公式","数学和三角函数","数学/三角","Math & Trig"],["公式","名称管理器","名前の管理","Name Manager"],["公式","定义名称","名前の定義","Define Name"],["公式","根据所选内容创建","選択範囲から作成","Create from Selection"],["公式","追踪引用单元格","参照元のトレース","Trace Precedents"],["公式","追踪从属单元格","参照先のトレース","Trace Dependents"],["公式","移去箭头","トレース矢印の削除","Remove Arrows"],["公式","显示公式","数式の表示","Show Formulas"],["公式","错误检查","エラー チェック","Error Checking"],["公式","公式求值","数式の検証","Evaluate Formula"],["公式","计算选项","計算オプション","Calculation Options"],["公式","立即计算","今すぐ計算","Calculate Now"],["公式","计算工作表","シートの計算","Calculate Sheet"],["数据","获取数据","データの取得","Get Data"],["数据","自文本/CSV","テキストまたは CSV から","From Text/CSV"],["数据","自表格/区域","テーブルまたは範囲から","From Table/Range"],["数据","全部刷新","すべて更新","Refresh All"],["数据","查询和连接","クエリと接続","Queries & Connections"],["数据","排序","並べ替え","Sort"],["数据","升序","昇順","Sort Ascending"],["数据","降序","降順","Sort Descending"],["数据","筛选","フィルター","Filter"],["数据","清除","クリア","Clear"],["数据","重新应用","再適用","Reapply"],["数据","高级","詳細設定","Advanced"],["数据","分列","区切り位置","Text to Columns"],["数据","快速填充","フラッシュ フィル","Flash Fill"],["数据","删除重复项","重複の削除","Remove Duplicates"],["数据","数据验证","データの入力規則","Data Validation"],["数据","合并计算","統合","Consolidate"],["数据","模拟分析","What-If 分析","What-If Analysis"],["数据","单变量求解","ゴール シーク","Goal Seek"],["数据","模拟运算表","データ テーブル","Data Table"],["数据","组合","グループ化","Group"],["数据","取消组合","グループ解除","Ungroup"],["数据","分类汇总","小計","Subtotal"],["审阅","拼写检查","スペル チェック","Spelling"],["审阅","检查辅助功能","アクセシビリティ チェック","Check Accessibility"],["审阅","翻译","翻訳","Translate"],["审阅","新建批注","新しいコメント","New Comment"],["审阅","显示批注","コメントの表示","Show Comments"],["审阅","备注","メモ","Notes"],["审阅","新建备注","新しいメモ","New Note"],["审阅","保护工作表","シートの保護","Protect Sheet"],["审阅","撤消工作表保护","シート保護の解除","Unprotect Sheet"],["审阅","保护工作簿","ブックの保護","Protect Workbook"],["视图","普通","標準","Normal"],["视图","分页预览","改ページ プレビュー","Page Break Preview"],["视图","页面布局","ページ レイアウト","Page Layout"],["视图","网格线","目盛線","Gridlines"],["视图","编辑栏","数式バー","Formula Bar"],["视图","缩放","ズーム","Zoom"],["视图","新建窗口","新しいウィンドウを開く","New Window"],["视图","全部重排","整列","Arrange All"],["视图","冻结窗格","ウィンドウ枠の固定","Freeze Panes"],["视图","冻结首行","先頭行の固定","Freeze Top Row"],["视图","冻结首列","先頭列の固定","Freeze First Column"],["视图","取消冻结窗格","ウィンドウ枠の固定解除","Unfreeze Panes"],["视图","拆分","分割","Split"],["视图","切换窗口","ウィンドウの切り替え","Switch Windows"],["视图","宏","マクロ","Macros"],["开发工具","录制宏","マクロの記録","Record Macro"],["开发工具","插入","挿入","Insert"],["开发工具","设计模式","デザイン モード","Design Mode"],["开发工具","宏安全性","マクロのセキュリティ","Macro Security"],["右键菜单","插入","挿入","Insert"],["右键菜单","删除","削除","Delete"],["右键菜单","清除内容","数式と値のクリア","Clear Contents"],["右键菜单","设置单元格格式","セルの書式設定","Format Cells"],["右键菜单","重命名","名前の変更","Rename"],["右键菜单","移动或复制","移動またはコピー","Move or Copy"],["右键菜单","隐藏","非表示","Hide"],["右键菜单","取消隐藏","再表示","Unhide"],["界面名称","功能区","リボン","Ribbon"],["界面名称","选项卡","タブ","Tab"],["界面名称","快速访问工具栏","クイック アクセス ツール バー","Quick Access Toolbar"],["界面名称","撤消","元に戻す","Undo"],["界面名称","重做","やり直し","Redo"],["界面名称","名称框","名前ボックス","Name Box"],["界面名称","编辑栏","数式バー","Formula Bar"],["界面名称","工作表标签","シート見出し","Sheet Tab"],["界面名称","状态栏","ステータス バー","Status Bar"],["自动化","新建脚本","新しいスクリプト","New Script"],["自动化","查看脚本","スクリプトの表示","View Scripts"],["上下文选项卡","表设计","テーブル デザイン","Table Design"],["上下文选项卡","数据透视表分析","ピボットテーブル分析","PivotTable Analyze"],["上下文选项卡","图表设计","グラフ デザイン","Chart Design"],["上下文选项卡","格式","書式","Format"],["图表设计","添加图表元素","グラフ要素を追加","Add Chart Element"],["图表设计","网格线","目盛線","Gridlines"],["表设计","汇总行","集計行","Total Row"],["表设计","转换为区域","範囲に変換","Convert to Range"],["表设计","调整表格大小","テーブルのサイズ変更","Resize Table"],["Mac 菜单栏","Excel","Excel","Excel"],["Mac 菜单栏","文件","ファイル","File"],["Mac 菜单栏","编辑","編集","Edit"],["Mac 菜单栏","视图","表示","View"],["Mac 菜单栏","插入","挿入","Insert"],["Mac 菜单栏","格式","書式","Format"],["Mac 菜单栏","工具","ツール","Tools"],["Mac 菜单栏","数据","データ","Data"],["Mac 菜单栏","窗口","ウインドウ","Window"],["Mac 菜单栏","帮助","ヘルプ","Help"],["Mac 的 Excel 菜单","首选项","環境設定","Preferences"]],"groups":[["功能区选项卡","リボンのタブ","Ribbon tabs"],["文件","ファイル","File"],["开始","ホーム","Home"],["条件格式","条件付き書式","Conditional Formatting","开始"],["突出显示单元格规则","セルの強調表示ルール","Highlight Cells Rules","条件格式"],["项目选取规则","上位/下位ルール","Top/Bottom Rules","条件格式"],["清除规则","ルールのクリア","Clear Rules","条件格式"],["规则管理器","ルールの管理","Manage Rules","条件格式"],["新建格式规则","新しい書式ルール","New Rule","条件格式"],["插入","挿入","Insert"],["页面布局","ページ レイアウト","Page Layout"],["公式","数式","Formulas"],["数据","データ","Data"],["审阅","校閲","Review"],["视图","表示","View"],["开发工具","開発","Developer"],["右键菜单","右クリック メニュー","Context menu"],["界面名称","画面の名称","Interface"],["自动化","自動化","Automate"],["上下文选项卡","コンテキスト タブ","Contextual tabs"],["图表设计","グラフ デザイン","Chart Design"],["表设计","テーブル デザイン","Table Design"],["Mac 菜单栏","Mac メニュー バー","Mac menu bar"],["Mac 的 Excel 菜单","Mac の Excel メニュー","Excel menu on Mac"]]}</script>
+<script>
+  (() => {
+    const root = document.getElementById("excel-menu-glossary");
+    const get = (id) => root.querySelector("#eg-" + id);
+    const {rows, groups} = JSON.parse(document.getElementById("eg-data").textContent);
+    const byKey = new Map(groups.map((group) => [group[0], group]));
+    const languages = [
+      {code: "zh-CN", name: "简体中文"},
+      {code: "ja", name: "日本語"},
+      {code: "en", name: "English"},
+    ];
+    const toggles = [...get("languages").querySelectorAll("input")];
+    const category = get("category");
+    const search = get("search");
+    const table = get("table");
+    const normalize = (value) => value.normalize("NFKC").toLowerCase();
+    category.append(...groups.map(([key]) => new Option(key, key)));
+
+    function menuPath(key, english, locale) {
+      const group = byKey.get(key);
+      const label = group[locale];
+      if (key === "图表设计" && english === "Gridlines") {
+        return label + " › " + ["添加图表元素", "グラフ要素を追加", "Add Chart Element"][locale];
+      }
+      const parent = group[3];
+      return parent ? menuPath(parent, "", locale) + " › " + label : label;
+    }
+
+    function searchable(key, labels) {
+      const paths = languages.map((_, index) => menuPath(key, labels[2], index));
+      return {key, labels, query: normalize([...labels, ...paths].join(" "))};
+    }
+
+    const terms = rows.map(([key, ...labels]) => searchable(key, labels));
+    const editor = get("editor");
+    const openEditor = get("edit");
+    const record = get("record");
+    const menu = get("menu");
+    const fields = [get("zh"), get("ja"), get("en")];
+    const remove = get("delete");
+    const confirmation = get("delete-confirm");
+    const notice = get("editor-status");
+    const encoder = new TextEncoder();
+    let custom = readCustom(window.openai?.widgetState);
+    let editing = null;
+    let saving = false;
+    let stateVersion = 0;
+
+    menu.append(...groups.map(([key]) => new Option(key, key)));
+
+    function readCustom(state) {
+      const data = state?.privateContent;
+      if (data?.version !== 1 || !Array.isArray(data.terms)) return [];
+      return data.terms.filter(term =>
+        typeof term?.id === "string" && byKey.has(term.key) &&
+        Array.isArray(term.labels) && term.labels.length === languages.length &&
+        term.labels.every(label => typeof label === "string") && term.labels.some(Boolean)
+      );
+    }
+
+    function say(message, isError = false) {
+      notice.textContent = message;
+      notice.classList.toggle("text-destructive", isError);
+    }
+
+    function refreshChoices(selected = record.value) {
+      record.replaceChildren(new Option("新增术语", ""), ...custom.map(term =>
+        new Option(term.labels.filter(Boolean).join(" / "), term.id)
+      ));
+      record.value = custom.some(term => term.id === selected) ? selected : "";
+      get("record-field").hidden = !custom.length;
+    }
+
+    function populateEditor() {
+      editing = custom.find(term => term.id === record.value) ?? null;
+      menu.value = editing?.key ?? (category.value || "开始");
+      fields.forEach((input, index) => { input.value = editing?.labels[index] ?? ""; });
+      remove.hidden = !editing;
+      confirmation.hidden = true;
+      say("");
+    }
+
+    function toggleEditor(visible) {
+      editor.hidden = !visible;
+      openEditor.setAttribute("aria-expanded", String(visible));
+      if (visible) {
+        refreshChoices("");
+        populateEditor();
+        menu.focus();
+      } else {
+        openEditor.focus();
+      }
+    }
+
+    async function commit(next, selected, message) {
+      if (saving) return false;
+      if (typeof window.openai?.setWidgetState !== "function") {
+        say("请在 Pages 页面中打开查询表后保存。", true);
+        return false;
+      }
+      const state = {modelContent: {customTermCount: next.length}, privateContent: {version: 1, terms: next}};
+      if (encoder.encode(JSON.stringify(state)).length > 16 * 1024) {
+        say("自定义术语已达到页面的保存容量。请缩短术语或清理旧条目后重试。", true);
+        return false;
+      }
+      const version = stateVersion;
+      saving = true;
+      const controls = [...editor.querySelectorAll("input, select, button"), openEditor];
+      controls.forEach(control => { control.disabled = true; });
+      say("正在保存…");
+      try {
+        await window.openai.setWidgetState(state);
+        if (version === stateVersion) custom = next;
+        refreshChoices(selected);
+        populateEditor();
+        say(message);
+        render();
+        return true;
+      } catch {
+        say("保存未完成，请重试。", true);
+        return false;
+      } finally {
+        saving = false;
+        controls.forEach(control => { control.disabled = false; });
+      }
+    }
+
+    function editedEntryIsCurrent() {
+      if (!editing) return true;
+      const current = custom.find(term => term.id === editing.id);
+      if (current && current.key === editing.key && current.labels.every((label, i) => label === editing.labels[i])) {
+        return true;
+      }
+      refreshChoices();
+      populateEditor();
+      say("这条术语已在其他窗口更改。已载入最新版本，请重新编辑。", true);
+      return false;
+    }
+
+    async function saveTerm() {
+      const labels = fields.map(input => input.value.trim());
+      if (!labels.some(Boolean)) {
+        say("请至少填写一种语言。", true);
+        fields[0].focus();
+        return;
+      }
+      if (!editedEntryIsCurrent()) return;
+      const entry = {id: editing?.id ?? crypto.randomUUID(), key: menu.value, labels};
+      const alreadyAdded = custom.some(term =>
+        term.id !== entry.id && term.key === entry.key &&
+        term.labels.every((label, index) => normalize(label) === normalize(labels[index]))
+      );
+      if (alreadyAdded) {
+        say("这个菜单分类中已有相同的自定义术语。", true);
+        return;
+      }
+      const next = editing ? custom.map(term => term.id === entry.id ? entry : term) : [entry, ...custom];
+      if (await commit(next, entry.id, "已保存术语。")) {
+        search.value = "";
+        if (category.value) category.value = entry.key;
+        render();
+      }
+    }
+
+    get("save").addEventListener("click", saveTerm);
+    editor.addEventListener("keydown", event => {
+      if (event.key === "Enter" && fields.includes(event.target) && !event.isComposing) {
+        event.preventDefault();
+        void saveTerm();
+      }
+    });
+    openEditor.addEventListener("click", () => toggleEditor(editor.hidden));
+    get("cancel").addEventListener("click", () => toggleEditor(false));
+    record.addEventListener("change", populateEditor);
+    remove.addEventListener("click", () => {
+      if (!editedEntryIsCurrent()) return;
+      confirmation.hidden = false;
+      remove.hidden = true;
+      get("delete-no").focus();
+    });
+    get("delete-no").addEventListener("click", () => {
+      confirmation.hidden = true;
+      remove.hidden = false;
+      remove.focus();
+    });
+    get("delete-yes").addEventListener("click", () => {
+      if (editing && editedEntryIsCurrent()) {
+        void commit(custom.filter(term => term.id !== editing.id), "", "已删除术语。");
+      }
+    });
+
+    window.addEventListener("openai:set_globals", event => {
+      const globals = event.detail?.globals;
+      if (!globals || !Object.hasOwn(globals, "widgetState")) return;
+      custom = readCustom(globals.widgetState);
+      stateVersion += 1;
+      refreshChoices();
+      render();
+    });
+
+    function render() {
+      const selected = toggles.flatMap((input, index) => input.checked ? [index] : []);
+      const tokens = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+      const userTerms = custom.map(term => searchable(term.key, term.labels));
+      const matching = [...userTerms, ...terms].filter(term =>
+        selected.some(index => term.labels[index]) &&
+        (!category.value || term.key === category.value) && tokens.every(token => term.query.includes(token))
+      );
+      table.hidden = !selected.length || !matching.length;
+      get("count").textContent = !selected.length ? "请勾选要显示的语言。" :
+        matching.length ? `显示 ${matching.length} 条术语` : "没有匹配的术语。";
+      const headings = selected.map(index => {
+        const heading = document.createElement("th");
+        heading.scope = "col";
+        heading.lang = languages[index].code;
+        heading.textContent = languages[index].name;
+        return heading;
+      });
+      get("headings").replaceChildren(...headings);
+      const result = document.createDocumentFragment();
+      if (selected.length) {
+        for (const term of matching) {
+          const row = document.createElement("tr");
+          for (const index of selected) {
+            const cell = row.insertCell();
+            cell.lang = languages[index].code;
+            cell.className = "eg-term";
+            cell.textContent = term.labels[index];
+          }
+          result.append(row);
+        }
+      }
+      get("rows").replaceChildren(result);
+    }
+
+    get("languages").addEventListener("change", render);
+    category.addEventListener("change", render);
+    search.addEventListener("input", render);
+    render();
+  })();
+</script>

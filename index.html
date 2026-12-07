@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按工具查阅中日英术语。">
+  <title>工具术语库</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: light-dark(#f6f8f7, #141a17);
+      --surface: light-dark(#fff, #1c2520);
+      --ink: light-dark(#16251d, #eef6ef);
+      --quiet: light-dark(#4d6053, #b8cabc);
+      --line: light-dark(#d4dfd7, #435348);
+      --link: light-dark(#176543, #a0e6ba);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    main { width: min(100% - 2rem, 46rem); margin: clamp(2rem, 12vh, 7rem) auto; }
+    h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.15; margin: 0 0 .65rem; }
+    p { margin: 0; color: var(--quiet); }
+    article {
+      margin-top: 2rem;
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      background: var(--surface);
+    }
+    h2 { margin: 0 0 .25rem; line-height: 1.25; }
+    ul { padding: 0; margin: 1rem 0 0; list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 1.15rem; }
+    a { color: var(--link); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>工具术语库</h1>
+    <p>按工具查阅简体中文、日本語和 English 术语。</p>
+    <article aria-labelledby="excel-heading">
+      <h2 id="excel-heading">Excel</h2>
+      <p>查找常用菜单命令，按分类筛选，并保存自定义术语。</p>
+      <ul>
+        <li><a href="./excel/">打开查询页</a></li>
+        <li><a href="./excel/Excel菜单术语_中日英对照.xlsx" download>下载 Excel 对照表</a></li>
+      </ul>
+    </article>
+  </main>
+</body>
+</html>
